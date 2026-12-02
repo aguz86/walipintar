@@ -4,6 +4,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { SFX, playAnimalSound, speakText } from '../utils/audio';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { CloseButton3D } from './CloseButton3D';
+import { GAME_DEFINITIONS } from '../data/items';
 
 interface ParentModalProps {
   isOpen: boolean;
@@ -39,6 +40,7 @@ export const ParentModal: React.FC<ParentModalProps> = ({
   const [linkCopied, setLinkCopied] = useState(false);
   const [qrDownloading, setQrDownloading] = useState(false);
   const [qrDownloaded, setQrDownloaded] = useState(false);
+  const [gameListCopied, setGameListCopied] = useState(false);
 
   const OFFICIAL_DOMAIN = 'https://walipintar.my.id';
   const LP_SCALEV_URL = 'https://walipintar.myscalev.com/wali-pintar-17-game-edukasi-offline-mewarnai-560-ensiklopedia';
@@ -103,6 +105,50 @@ export const ParentModal: React.FC<ParentModalProps> = ({
       }
     } catch {
       prompt('Salin pesan cerita rekomendasi orang tua untuk Instagram Story/DM:', igText);
+    }
+  };
+
+  const handleCopyGameList = async () => {
+    const header =
+      lang === 'id'
+        ? `Daftar ${GAME_DEFINITIONS.length} Game Edukasi Wali Pintar:`
+        : `Wali Pintar ${GAME_DEFINITIONS.length} Educational Games List:`;
+    const listText =
+      header +
+      '\n' +
+      GAME_DEFINITIONS.map(
+        (g, idx) => `${idx + 1}. ${g.emoji} ${lang === 'id' ? g.nameId : g.nameEn} (${g.ageRange})`
+      ).join('\n');
+
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(listText);
+        ok = true;
+      }
+    } catch {
+      // Fallback below
+    }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = listText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      SFX.ding();
+      setGameListCopied(true);
+      setTimeout(() => setGameListCopied(false), 2500);
     }
   };
 
@@ -422,6 +468,29 @@ export const ParentModal: React.FC<ParentModalProps> = ({
                   <span>QR Web</span>
                 </button>
               </div>
+
+              <button
+                type="button"
+                onClick={handleCopyGameList}
+                className={`w-full py-2 px-3 mb-2.5 rounded-xl border font-black text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all active:scale-98 cursor-pointer ${
+                  gameListCopied
+                    ? 'bg-emerald-600 text-white border-emerald-700'
+                    : 'bg-white hover:bg-emerald-100/70 text-emerald-900 border-emerald-300'
+                }`}
+                title={`Salin daftar lengkap ${GAME_DEFINITIONS.length} game edukasi`}
+              >
+                {gameListCopied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 stroke-[2.75]" />
+                    <span>{lang === 'id' ? `Daftar ${GAME_DEFINITIONS.length} Game Tersalin!` : `${GAME_DEFINITIONS.length} Games List Copied!`}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{lang === 'id' ? `Copy List ${GAME_DEFINITIONS.length} Game` : `Copy ${GAME_DEFINITIONS.length} Games List`}</span>
+                  </>
+                )}
+              </button>
 
               {/* Footer info: domain resmi walipintar.my.id & anchor ke LP Scalev */}
               <div className="pt-2 border-t border-emerald-200/80 flex items-center justify-between text-[11px] font-semibold text-slate-500">

@@ -10,7 +10,7 @@ interface ClaimPageProps {
 }
 
 const GAS_API_URL = (import.meta as any).env?.VITE_GAS_API_URL || 'https://script.google.com/macros/s/AKfycbwRXacMOX7jFffw73voAxPcdgYtu7in5kt7PQ0M7qK3FaaC3YOYm0F9WeQSBcnRFlVG/exec';
-const ADMIN_WA_NUMBER = '6285704808186';
+const ADMIN_WA_NUMBER = '6288807839599';
 
 export const ClaimPage: React.FC<ClaimPageProps> = ({ onUnlockSuccess, onNavigate }) => {
   const [email, setEmail] = useState('');
@@ -471,7 +471,7 @@ export const ClaimPage: React.FC<ClaimPageProps> = ({ onUnlockSuccess, onNavigat
               className="inline-block max-w-full text-center text-slate-700 hover:text-emerald-700 hover:underline transition-colors py-1 px-2 rounded-lg leading-snug"
             >
               <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full inline-block align-text-bottom mr-1.5" />
-              <span>Butuh Bantuan? WhatsApp Admin (0857-0480-8186)</span>
+              <span>Butuh Bantuan? WhatsApp Admin (0888-0783-9599)</span>
             </a>
           </div>
         </div>
@@ -542,12 +542,16 @@ export const ClaimPage: React.FC<ClaimPageProps> = ({ onUnlockSuccess, onNavigat
 
                 <button
                   type="button"
+                  onClick={() => handlePlayNow(paidModalData.license)}
+                  className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-500/25 cursor-pointer transition-all active:scale-98 mb-2.5"
+                >
+                  <span>🚀 Mulai Main Game Sekarang (/play)</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => handleCopyCode(paidModalData.license)}
-                  className={`w-full py-3.5 px-4 rounded-2xl font-black text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer transition-all active:scale-98 mb-2.5 ${
-                    copied
-                      ? 'bg-emerald-700 text-white shadow-emerald-500/25'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/25'
-                  }`}
+                  className="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 mb-3"
                 >
                   {copied ? (
                     <>
@@ -564,14 +568,6 @@ export const ClaimPage: React.FC<ClaimPageProps> = ({ onUnlockSuccess, onNavigat
                       <span>📋 Salin Kode Lisensi (Copy)</span>
                     </>
                   )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handlePlayNow(paidModalData.license)}
-                  className="w-full py-3 px-4 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all mb-3"
-                >
-                  <span>🚀 Mulai Main Game Sekarang (/play)</span>
                 </button>
 
                 <div className="bg-amber-50/90 border border-amber-200 rounded-xl p-2.5 text-left text-[11px] text-amber-950 leading-relaxed">
@@ -742,7 +738,7 @@ export const ClaimPage: React.FC<ClaimPageProps> = ({ onUnlockSuccess, onNavigat
                     className="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-98"
                   >
                     <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full" />
-                    <span>Hubungi Admin WhatsApp (0857-0480-8186)</span>
+                    <span>Hubungi Admin WhatsApp (0888-0783-9599)</span>
                   </a>
 
                   <button
@@ -787,7 +783,7 @@ export const ClaimPage: React.FC<ClaimPageProps> = ({ onUnlockSuccess, onNavigat
                     className="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-98"
                   >
                     <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full" />
-                    <span>WhatsApp Admin (0857-0480-8186)</span>
+                    <span>WhatsApp Admin (0888-0783-9599)</span>
                   </a>
 
                   <button

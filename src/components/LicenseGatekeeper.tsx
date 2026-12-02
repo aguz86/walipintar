@@ -611,13 +611,13 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
 
           <div>
             <a
-              href="https://wa.me/6285704808186?text=Halo%20Admin%20Wali%20Pintar%2C%20saya%20butuh%20bantuan%20aktivasi%20lisensi"
+              href="https://wa.me/6288807839599?text=Halo%20Admin%20Wali%20Pintar%2C%20saya%20butuh%20bantuan%20aktivasi%20lisensi"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block max-w-full text-center text-slate-700 hover:text-emerald-700 hover:underline transition-colors py-1 px-2 rounded-lg leading-snug"
             >
               <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full inline-block align-text-bottom mr-1.5" />
-              <span>Butuh Bantuan? Hubungi WhatsApp Admin (085704808186)</span>
+              <span>Butuh Bantuan? Hubungi WhatsApp Admin (088807839599)</span>
             </a>
           </div>
         </div>
@@ -746,12 +746,19 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
 
                 <button
                   type="button"
+                  onClick={() => {
+                    clearRedirectTimers();
+                    onUnlock(paidModalData.license);
+                  }}
+                  className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-500/25 cursor-pointer transition-all active:scale-98 mb-2.5"
+                >
+                  <span>🚀 Mulai Main Game Sekarang</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => handleCopyCode(paidModalData.license)}
-                  className={`w-full py-3.5 px-4 rounded-2xl font-black text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer transition-all active:scale-98 mb-2.5 ${
-                    copied
-                      ? 'bg-emerald-700 text-white shadow-emerald-500/25'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/25'
-                  }`}
+                  className="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 mb-3"
                 >
                   {copied ? (
                     <>
@@ -768,17 +775,6 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
                       <span>📋 Salin Kode Lisensi (Copy)</span>
                     </>
                   )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    clearRedirectTimers();
-                    onUnlock(paidModalData.license);
-                  }}
-                  className="w-full py-3 px-4 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all mb-3"
-                >
-                  <span>🚀 Mulai Main Game Sekarang</span>
                 </button>
 
                 <div className="bg-amber-50/90 border border-amber-200 rounded-xl p-2.5 text-left text-[11px] text-amber-950 leading-relaxed">
@@ -917,7 +913,7 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
                   </button>
 
                   <a
-                    href={`https://wa.me/6285704808186?text=${encodeURIComponent(
+                    href={`https://wa.me/6288807839599?text=${encodeURIComponent(
                       `Halo Admin Wali Pintar, saya mau tanya order lisensi untuk email ${unpaidModalData.email}.`
                     )}`}
                     target="_blank"
@@ -943,7 +939,7 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
 
                 <div className="space-y-2">
                   <a
-                    href={`https://wa.me/6285704808186?text=${encodeURIComponent(
+                    href={`https://wa.me/6288807839599?text=${encodeURIComponent(
                       `Halo Admin Wali Pintar, lisensi untuk email ${unpaidModalData.email} terblokir. Mohon bantuannya.`
                     )}`}
                     target="_blank"
@@ -951,7 +947,7 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
                     className="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-98"
                   >
                     <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full" />
-                    <span>Hubungi Admin WhatsApp (085704808186)</span>
+                    <span>Hubungi Admin WhatsApp (088807839599)</span>
                   </a>
 
                   <button
@@ -988,7 +984,7 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
                   </button>
 
                   <a
-                    href={`https://wa.me/6285704808186?text=${encodeURIComponent(
+                    href={`https://wa.me/6288807839599?text=${encodeURIComponent(
                       `Halo Admin Wali Pintar, saya sudah transfer untuk email ${unpaidModalData.email}, mohon bantuannya untuk verifikasi.`
                     )}`}
                     target="_blank"
@@ -996,7 +992,7 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
                     className="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-98"
                   >
                     <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full" />
-                    <span>WhatsApp Admin (0857-0480-8186)</span>
+                    <span>WhatsApp Admin (0888-0783-9599)</span>
                   </a>
 
                   <button
@@ -1038,13 +1034,13 @@ export const LicenseGatekeeper: React.FC<LicenseGatekeeperProps> = ({ onUnlock }
             <div className="space-y-2.5">
               {/* WhatsApp Admin */}
               <a
-                href="https://wa.me/6285704808186?text=Halo%20Admin%20Wali%20Pintar%2C%20saya%20mengalami%20kendala%20lisensi%20tidak%20bisa%20diaktifkan"
+                href="https://wa.me/6288807839599?text=Halo%20Admin%20Wali%20Pintar%2C%20saya%20mengalami%20kendala%20lisensi%20tidak%20bisa%20diaktifkan"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-98"
               >
                 <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full" />
-                <span>Hubungi Admin WhatsApp (085704808186)</span>
+                <span>Hubungi Admin WhatsApp (088807839599)</span>
               </a>
 
               {/* Beli Lisensi Resmi */}

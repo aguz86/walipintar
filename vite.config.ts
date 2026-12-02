@@ -28,7 +28,7 @@ function walipintarVersionPwaPlugin(): Plugin {
         id: '/',
         name: 'WaliPintar',
         short_name: 'WaliPintar',
-        version: 'v.1.0.1',
+        version: 'v.1.0.2',
         start_url: '/',
         scope: '/',
         display: 'standalone',
@@ -39,7 +39,7 @@ function walipintarVersionPwaPlugin(): Plugin {
         if (fs.existsSync(candidatePath)) {
           try {
             const parsed = JSON.parse(fs.readFileSync(candidatePath, 'utf-8'));
-            const rank = parseVersionRank(String(parsed?.version || 'v.1.0.1'));
+            const rank = parseVersionRank(String(parsed?.version || 'v.1.0.2'));
             if (rank >= bestRank) {
               bestRank = rank;
               chosenManifest = parsed;
@@ -50,7 +50,7 @@ function walipintarVersionPwaPlugin(): Plugin {
         }
       }
 
-      const lockedVersion = String(chosenManifest.version || 'v.1.0.1').trim();
+      const lockedVersion = String(chosenManifest.version || 'v.1.0.2').trim();
       fs.writeFileSync(distManifestPath, JSON.stringify(chosenManifest, null, 2) + '\n', 'utf-8');
 
       // Collect core assets + built JS/CSS bundles in dist/

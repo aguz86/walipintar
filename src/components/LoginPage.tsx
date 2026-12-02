@@ -440,13 +440,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
 
           <div>
             <a
-              href="https://wa.me/6285704808186?text=Halo%20Admin%20Wali%20Pintar%2C%20saya%20butuh%20bantuan%20login%20lisensi"
+              href="https://wa.me/6288807839599?text=Halo%20Admin%20Wali%20Pintar%2C%20saya%20butuh%20bantuan%20login%20lisensi"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block max-w-full text-center text-slate-700 hover:text-emerald-700 hover:underline transition-colors py-1 px-2 rounded-lg leading-snug"
             >
               <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full inline-block align-text-bottom mr-1.5" />
-              <span>Butuh Bantuan? WhatsApp Admin (085704808186)</span>
+              <span>Butuh Bantuan? WhatsApp Admin (088807839599)</span>
             </a>
           </div>
         </div>
@@ -551,13 +551,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
               </button>
 
               <a
-                href="https://wa.me/6285704808186?text=Halo%20Admin%20Wali%20Pintar%2C%20lisensi%20saya%20tidak%20bisa%20login"
+                href="https://wa.me/6288807839599?text=Halo%20Admin%20Wali%20Pintar%2C%20lisensi%20saya%20tidak%20bisa%20login"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-98"
               >
                 <WhatsAppIcon className="w-4 h-4 shadow-2xs rounded-full" />
-                <span>WhatsApp Admin (085704808186)</span>
+                <span>WhatsApp Admin (088807839599)</span>
               </a>
 
               <button

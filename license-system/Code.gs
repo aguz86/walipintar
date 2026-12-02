@@ -72,7 +72,7 @@ const BRAND_NAME  = getScriptProp('BRAND_NAME', 'Wali Pintar');
 const APP_URL     = getScriptProp('APP_URL', 'https://walipintar.my.id');
 const SCALEV_URL  = getScriptProp('SCALEV_URL', 'https://walipintar.myscalev.com/wali-pintar-17-game-edukasi-offline-mewarnai-560-ensiklopedia');
 const LYNK_LP_URL = getScriptProp('LYNK_LP_URL', 'https://javapedia.lynk.id/p/wali-pintar-17-game-edukasi-offline-mewarnai-560-ensiklopedia');
-const ADMIN_WA    = getScriptProp('ADMIN_WA', '6285704808186');
+const ADMIN_WA    = getScriptProp('ADMIN_WA', '6288807839599');
 
 // Semua kredensial & email dibaca eksklusif dari GAS Script Properties (tanpa edit kode manual)
 const SPREADSHEET_ID     = getScriptProp('SPREADSHEET_ID', '');
@@ -5664,7 +5664,7 @@ function generateLicenseHtmlEmail(licenseKey, orderId, customerName) {
       <div style="text-align: center; margin-top: 20px; font-size: 11.5px; color: #94a3b8; line-height: 1.6;">
         Email resmi dikirim otomatis melalui sistem lisensi <strong>${BRAND_NAME}</strong>.<br>
         Butuh bantuan teknis / pertanyaan? Hubungi Customer Service kami:<br>
-        <a href="https://wa.me/${ADMIN_WA}" style="color: #059669; font-weight: bold; text-decoration: none;">💬 WhatsApp Admin (+62 857-0480-8186)</a><br>
+        <a href="https://wa.me/${ADMIN_WA}" style="color: #059669; font-weight: bold; text-decoration: none;">💬 WhatsApp Admin (+62 888-0783-9599)</a><br>
         &copy; ${BRAND_NAME} &bull; Seluruh hak cipta dilindungi undang-undang.
       </div>
     </div>
@@ -5779,7 +5779,7 @@ function generateUpdateBroadcastHtmlEmail(customerName, licenseKey, updateData) 
       <div style="text-align: center; margin-top: 20px; font-size: 11.5px; color: #94a3b8; line-height: 1.6;">
         Email resmi dikirim otomatis melalui sistem lisensi <strong>${BRAND_NAME}</strong>.<br>
         Butuh bantuan teknis? Hubungi Customer Service kami:<br>
-        <a href="https://wa.me/${ADMIN_WA}" style="color: #059669; font-weight: bold; text-decoration: none;">💬 WhatsApp Admin (+62 857-0480-8186)</a><br>
+        <a href="https://wa.me/${ADMIN_WA}" style="color: #059669; font-weight: bold; text-decoration: none;">💬 WhatsApp Admin (+62 888-0783-9599)</a><br>
         &copy; ${BRAND_NAME} &bull; Seluruh hak cipta dilindungi undang-undang.
       </div>
     </div>
