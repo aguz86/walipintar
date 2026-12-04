@@ -1,4 +1,4 @@
-// Build-Version: v.1.0.2
+// Build-Version: v.1.0.5 (04/12/2026 10.04.13 WIB)
 /**
  * ============================================================================
  * WALIPINTAR PWA SERVICE WORKER (/service-worker.js)
@@ -10,7 +10,7 @@
  * ============================================================================
  */
 
-const LOCKED_VERSION = 'v.1.0.2';
+const LOCKED_VERSION = 'v.1.0.5';
 const CACHE_NAME = 'walipintar-' + LOCKED_VERSION;
 
 const CORE_ASSETS = [
